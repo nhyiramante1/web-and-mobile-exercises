@@ -3,12 +3,11 @@
  *
  * This screen displays comprehensive information about a specific item that
  * was selected from the main list and provides delete functionality. It
- * receives the item data via navigation parameters.
- *
- * The delete behavior is inoperative.
+ * receives the item's id via navigation parameters and reads the item
+ * itself from ItemContext.
  *
  * Navigation Parameters:
- * - itemString - The complete item data as a stringified JSON object
+ * - id - The unique identifier of the item to display
  */
 
 import React from "react";
@@ -16,15 +15,15 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from "rea
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { Item, defaultItem } from "../types/Item";
 import { commonStyles } from "../styles/common";
+import { useItemContext } from "../context/ItemContext";
 
 export default function Details() {
-    // Extract the item data (a string) from navigation parameters
-    const { itemString } = useLocalSearchParams();
+    // Extract the item's id from navigation parameters
+    const { id } = useLocalSearchParams<{ id: string }>();
+    const { items, deleteItem } = useItemContext();
     const router = useRouter();
 
-    // Parse the JSON string back to an Item object, using defaultItem as a backup.
-    let selectedItem: Item = JSON.parse(itemString as string);
-    if (selectedItem.id === '') selectedItem = defaultItem;
+    const selectedItem: Item = items.find(item => item.id === id) || defaultItem;
 
     // Handles item deletion with user confirmation
     const handleDelete = () => {
@@ -42,9 +41,9 @@ export default function Details() {
                     text: "Delete",
                     style: "destructive",
                     onPress: () => {
-                        // In a simple, props-based app, this delete is inoperative.
-                        // For now, we'll just log a message and navigate back.
-                        console.log(`Should delete item: ${selectedItem.title}`);
+                        // Remove the item from shared state, then return to the
+                        // list, which re-renders from the context without it.
+                        deleteItem(selectedItem.id);
                         router.back();
                     },
                 },
