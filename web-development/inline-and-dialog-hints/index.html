@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <h1>Hint Examples</h1>
+
+<p>
+  Each example below contains a hidden hint.
+  Click <strong>Show hint</strong> to display the hint directly on the page,
+  or click <strong>Show as dialog</strong> to display the same hint in a dialog box.
+</p>
+    <div class="hint">
+  <button class="hint-toggle">Show hint</button>
+  <div class="hint-content" hidden>
+    <p>This is stuff.</p>
+    <p>more stuff in the hint.</p>
+  </div>
+
+  <button class="dialog-toggle">Show as dialog</button>
+  <dialog class="hint-dialog">
+    <p>This is stuff.</p>
+    <p>more stuff in the hint.</p>
+    <button class="dialog-close">Close</button>
+  </dialog>
+</div>
+
+<div class="hint">
+  <button class="hint-toggle">Show hint</button>
+  <div class="hint-content" hidden>
+    <p>This is Hint2.</p>
+  </div>
+
+  <button class="dialog-toggle">Show as dialog</button>
+  <dialog class="hint-dialog">
+    <p>This is Hint2.</p>
+    <button class="dialog-close">Close</button>
+  </dialog>
+</div>
+
+<script>
+  const hints = document.querySelectorAll(".hint");
+  // Each hint has its own toggle button and content, so we can just
+  // iterate over the hints and add event listeners to each one.
+  hints.forEach((hint) => {
+    const button = hint.querySelector(".hint-toggle");
+    const content = hint.querySelector(".hint-content");
+
+   button.addEventListener("click", () => {
+      content.hidden = !content.hidden;
+      button.textContent = !!content.hidden ? "Show hint" : "Hide hint";
+    });
+    const dialogButton = hint.querySelector(".dialog-toggle");
+    const dialog = hint.querySelector(".hint-dialog");
+    const closeButton = hint.querySelector(".dialog-close");
+
+    // <dialog> ships with showModal()/close() built in -- the browser
+    // handles the centering and the dimmed backdrop for us.
+    dialogButton.addEventListener("click", () => {
+      dialog.showModal();
+    });
+
+    // The Close button always closes its own dialog -- no condition
+    // needed, since only a real click on this specific button gets here.
+    closeButton.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    // seems counterintuitive, but clicking on the backdrop is actually a click
+    // on the <dialog> itself, so we can use that to close the dialog.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  });
+</script>
+</body>
+</html>
