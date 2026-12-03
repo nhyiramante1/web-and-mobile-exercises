@@ -3,6 +3,8 @@
 Built for a Web Development course taught by Prof. Victor Norman, Calvin University, Fall 2026.
 Starter code by Prof. Victor Norman. My work: everything else in this folder.
 
+![A hint opened inline](docs/screenshot.png)
+
 Nhyira Mante
 
 ## What this is

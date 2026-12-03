@@ -36,7 +36,7 @@ export default function About() {
                 <View style={commonStyles.whiteCard}>
                     <Text style={styles.labelText}>Made by</Text>
                     <Text style={styles.bodyText}>
-                        Nhyira Mante, for a course project, Calvin University.
+                        Nhyira Mante, for a Software Engineering course at Calvin University.
                     </Text>
                 </View>
             </View>
