@@ -1,4 +1,7 @@
 # Project
+
+Built for a Web Development course taught by Prof. Victor Norman, Calvin University, Fall 2026.
+Starter code by Prof. Victor Norman. My work: everything else in this folder.
 A page that fetches 10 random people from the [randomuser.me](https://randomuser.me) REST API on
 each click of **Fetch Data** and appends them to a table. The code is split into a service layer
 (`dataService.ts`) that retrieves the data and a display layer (`populateTable.ts`) that formats

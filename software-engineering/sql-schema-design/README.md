@@ -1,5 +1,8 @@
 # SQL schema design
 
+Built for a Software Engineering course taught by Prof. Victor Norman, Calvin University, Fall 2026.
+My work: everything else in this folder.
+
 The domain is construction: suppliers supply parts to job sites. Suppliers have a name, address, login ID and password. Parts have a SKU number, name and price. Jobs have a name and address.
 
 ## Steps 1 to 3: My design (done without AI)
